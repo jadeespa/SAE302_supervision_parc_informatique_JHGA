@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Historique - {{ agent.nom }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; color: #333; }
+        .btn { display: inline-block; padding: 8px 14px; background: #2563eb; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.08); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #1e293b; color: white; }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('dashboard') }}" class="btn">← Retour au tableau de bord</a>
+    <h1>Historique des mesures : {{ agent.nom }} ({{ agent.ip }})</h1>
+    <p>Système d'exploitation : <strong>{{ agent.os }}</strong></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date et heure</th>
+                <th>CPU (%)</th>
+                <th>RAM (%)</th>
+                <th>Disque (%)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in mesures %}
+            <tr>
+                <td>{{ m.datage.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+                <td>{{ m.cpu }} %</td>
+                <td>{{ m.ram }} %</td>
+                <td>{{ m.disque }} %</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">Aucune mesure enregistrée pour cette machine.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

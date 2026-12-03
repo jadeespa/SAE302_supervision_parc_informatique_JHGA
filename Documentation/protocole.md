@@ -19,18 +19,12 @@ Pourquoi un message par ligne : TCP envoie les données en continu, il ne sépar
 ## 2. Comment se passe une connexion
 
 ```
-AGENT                                   SERVEUR
-  |  ---- connexion TCP (port 7777) ---->  |
-  |  ---- auth ------------------------->  |  vérifie identifiant + secret
-  |  <--- auth_ok ----------------------   |
-  |                                        |
-  |  ---- mesure ----------------------->  |  enregistre en base
-  |  <--- ok ---------------------------   |
-  |        (toutes les 30 secondes)        |
-  |  ---- mesure ----------------------->  |
-  |  <--- ok ---------------------------   |
-  |                 ...                    |
-  |  ---- deconnexion ------------------>  |  (si l'agent s'arrête normalement)
+1. L'agent se connecte au serveur en TCP sur le port 7777.
+2. Il envoie un message `auth` avec son identifiant et son secret.
+3. Le serveur vérifie, puis répond `auth_ok` (ou une erreur 401 et il coupe).
+4. Toutes les 30 secondes, l'agent envoie un message `mesure`.
+5. Le serveur enregistre la mesure dans la base et répond `ok`.
+6. Quand l'agent s'arrête normalement, il envoie `deconnexion`.
 ```
 
 - L'agent doit d'abord envoyer `auth`. Tant qu'il n'est pas authentifié, le serveur n'accepte pas ses mesures.

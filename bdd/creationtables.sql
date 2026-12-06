@@ -7,18 +7,18 @@ CREATE TABLE IF NOT EXISTS agents (
     identifiant   VARCHAR(15) NOT NULL UNIQUE,
     mdp_agent   VARCHAR(255) NOT NULL, 
     nom_machine   VARCHAR(100),
-    vue  DATETIME   --date des dernieres données recu 
+    vue  DATETIME   -- date des dernieres données recu 
 );
 -- on crée la table des mesures 
 CREATE TABLE IF NOT EXISTS mesures (
     id   BIGINT AUTO_INCREMENT PRIMARY KEY, -- on met bigint car yaura beaucoup de ligne ( big -int)
-    agent_id    INT NOT NULL,  --quel agent a envoyé la mesure ( clé étrangère)
+    agent_id    INT NOT NULL,  -- quel agent a envoyé la mesure ( clé étrangère)
     datage  DATETIME  NOT NULL,  -- date et heure
-    cpu  DECIMAL(5,2) NOT NULL,  ) -- ca veut dire 5 chiffres dont 2 décimal apres la virgule ( 000.00 )           
+    cpu  DECIMAL(5,2) NOT NULL,   -- ca veut dire 5 chiffres dont 2 décimal apres la virgule ( 000.00 )           
     ram  DECIMAL(5,2) NOT NULL,              
     disque DECIMAL(5,2) NOT NULL,      
     
-    FOREIGN KEY (agent_id) REFERENCES agents(id), 
+    FOREIGN KEY (agent_id) REFERENCES agents(id)
 );
 -- création de la table des administrateurs qui se connecte au site
 CREATE TABLE IF NOT EXISTS administrateurs (

@@ -1,0 +1,14 @@
+while True:
+    measurements = collect_measurements()
+
+    send_message(sock, {
+        "type": "mesure",
+        **measurements
+    })
+
+    response = receive_message(reader)
+
+    if response.get("type") == "ok":
+        logger.info("Mesures envoyées avec succès.")
+
+    time.sleep(INTERVAL)

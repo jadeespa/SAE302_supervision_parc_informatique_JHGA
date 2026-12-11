@@ -91,7 +91,7 @@ Pour le 401 on ferme la connexion parce que l'agent n'a pas le droit de parler a
 ## 6. Cas particuliers
 
 - Si un agent se coupe sans prévenir (PC éteint, câble débranché), le serveur voit que la connexion est fermée et arrête le thread de cet agent. Les autres agents ne sont pas touchés.
-- Si le serveur ne reçoit rien d'un agent pendant 90 secondes (3 envois ratés), l'agent est affiché hors ligne dans l'interface. On se base sur la colonne `derniere_vue` de la base.
+- Si le serveur ne reçoit rien d'un agent pendant 90 secondes (3 envois ratés), l'agent est affiché hors ligne dans l'interface. On se base sur la colonne `vue` de la base.
 - Si le serveur ne répond pas, l'agent réessaie de se connecter de temps en temps (si on a le temps de coder la reconnexion automatique).
 - Si un agent se reconnecte, le serveur accepte la nouvelle connexion normalement.
 

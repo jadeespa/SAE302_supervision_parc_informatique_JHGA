@@ -29,6 +29,8 @@
         <div>
             {% if session.get('admin_user') %}
                 <span>Admin : <strong>{{ session['admin_user'] }}</strong></span>
+                <a href="{{ url_for('register') }}" class="btn btn-primary">+ Admin</a>
+                <a href="{{ url_for('register_agent') }}" class="btn btn-primary">+ Agent</a>
                 <a href="{{ url_for('logout') }}" class="btn btn-danger">Déconnexion</a>
             {% else %}
                 <a href="{{ url_for('login') }}" class="btn btn-primary">Connexion Admin</a>
@@ -64,7 +66,7 @@
         <tbody>
             {% for ag in agents %}
             <tr>
-                <td><a href="{{ url_for('historique_agent', agent_id=ag.id) }}"><strong>{{ ag.nom }}</strong></a></td>
+                <td><a href="{{ url_for('historique_agent', agent_id=ag.id) }}"><strong>{{ ag.nom_machine }}</strong></a></td>
                 <td>{{ ag.ip }}</td>
                 <td>{{ ag.os }}</td>
                 <td>{{ ag.cpu }} %</td>

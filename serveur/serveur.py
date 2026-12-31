@@ -4,6 +4,9 @@ import threading
 import os
 from datetime import datetime
 from werkzeug.security import check_password_hash, generate_password_hash
+from dotenv import load_dotenv
+
+load_dotenv()   #lit le fichier .env et met ses variables dans os.environ
 
 PORT = 7777
 TAILLE_MAX = 4096   #taille max d'un message (voir le protocole)
@@ -11,11 +14,11 @@ TAILLE_MAX = 4096   #taille max d'un message (voir le protocole)
 #comme dans app.py : True = agents de test, False = vraie base MariaDB
 USE_MOCK_DATA = True
 
-#connexion à la base (le mot de passe est lu dans une variable d'environnement, pas écrit ici)
+#connexion à la base (le mot de passe est dans le .env, pas dans le code)
 DB_CONFIG = {
     "host": "127.0.0.1",
     "user": "supervision",
-    "password": os.environ.get("DB_PASSWORD", ""),
+    "password": os.environ.get("DB_PASSWORD", ""),   #lu dans le fichier .env
     "database": "supervision"
 }
 
@@ -30,7 +33,7 @@ def connexion_bdd():
     return mysql.connector.connect(**DB_CONFIG)
 
 
-#vérifie l'identifiant et le secret, renvoie l'id de l'agent si c'est bon, sinon None
+# vérifie l'identifiant et le secret, renvoie l'id de l'agent si c'est bon, sinon None
 def verifier_agent(identifiant, secret):
     if USE_MOCK_DATA:
         agent = AGENTS_TEST.get(identifiant)
@@ -48,7 +51,7 @@ def verifier_agent(identifiant, secret):
     return None
 
 
-#enregistre une mesure en base et met à jour la date de dernière vue de l'agent
+# enregistre une mesure en base et met à jour la date de dernière vue de l'agent
 def enregistrer_mesure(agent_id, message):
     maintenant = datetime.now()   # c'est le serveur qui met l'heure (voir le protocole)
 
@@ -68,7 +71,7 @@ def enregistrer_mesure(agent_id, message):
     conn.close()
 
 
-# vérifie que cpu, ram et disque sont bien des nombres entre 0 et 100
+#vérifie que cpu, ram et disque sont bien des nombres entre 0 et 100
 def mesure_valide(message):
     for cle in ["cpu", "ram", "disque"]:
         valeur = message.get(cle)

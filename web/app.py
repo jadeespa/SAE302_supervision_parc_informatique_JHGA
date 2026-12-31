@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
 from datetime import datetime, timedelta
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash
@@ -5,7 +8,7 @@ import mysql.connector
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
-app.secret_key = "cle_secrete_sae302_a_changer_en_prod"
+app.secret_key = os.environ.get("SECRET_KEY")
 
 # --- CONFIGURATION ---
 # --- FONCTIONS mdp ---
@@ -24,7 +27,7 @@ USE_MOCK_DATA = True
 DB_CONFIG = {
     "host": "127.0.0.1",      # IP du serveur MariaDB
     "user": "supervision",    # Utilisateur BDD créé par Gabriel
-    "password": "password",   # Mot de passe BDD
+    "password": os.environ.get("DB_PASSWORD"),   # Mot de passe BDD
     "database": "supervision" # Nom de la base de données
 }
 
